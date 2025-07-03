@@ -31,11 +31,15 @@ export function AuthProvider({ children }: AuthProviderProps) {
   const [user, setUser] = useState<AuthUser | null>(null)
   const [session, setSession] = useState<Session | null>(null)
   const [loading, setLoading] = useState(true)
-  const [supabaseConfigured, setSupabaseConfigured] = useState(true)
+  const [, setSupabaseConfigured] = useState(true)
 
   // Check if Supabase is properly configured
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL
-  const isConfigured = supabaseUrl && !supabaseUrl.includes('your_supabase_project_url')
+  const supabaseKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
+
+  const isConfigured = supabaseUrl && supabaseKey &&
+    !supabaseUrl.includes('your_supabase_project_url') &&
+    !supabaseKey.includes('your_supabase_anon_key')
 
   const supabase = createClient()
 

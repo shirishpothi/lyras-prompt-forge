@@ -23,7 +23,7 @@ export function transformUser(user: User): AuthUser {
 
 export async function signInWithGoogle() {
   const supabase = createClient()
-  
+
   const { data, error } = await supabase.auth.signInWithOAuth({
     provider: 'google',
     options: {
@@ -32,6 +32,8 @@ export async function signInWithGoogle() {
         access_type: 'offline',
         prompt: 'consent',
       },
+      // Ensure PKCE is enabled (this is the default for Supabase)
+      skipBrowserRedirect: false,
     },
   })
 

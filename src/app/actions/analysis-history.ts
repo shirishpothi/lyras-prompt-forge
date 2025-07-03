@@ -1,4 +1,4 @@
-'use server'
+// 'use server' - Disabled for static export compatibility
 
 import { createClient } from '@/lib/supabase/server'
 import { createAnalysisHistoryService } from '@/lib/database/analysis-history'
