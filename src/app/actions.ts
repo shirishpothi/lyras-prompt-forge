@@ -1,5 +1,7 @@
 // Demo version for GitHub Pages static deployment
 import { z } from "zod";
+import { createClient } from '@/lib/supabase/server';
+import { createAnalysisHistoryService } from '@/lib/database/analysis-history';
 
 const enhancePromptSchema = z.object({
   originalPrompt: z.string().min(10, { message: "Prompt must be at least 10 characters long." }),
@@ -111,6 +113,26 @@ export async function handleEnhancePrompt(formData: FormData): Promise<EnhanceRe
 
   try {
     const result = simulateEnhancement(validatedFields.data.originalPrompt);
+
+    // Try to save to history if user is authenticated
+    try {
+      const supabase = createClient();
+      const { data: { user } } = await supabase.auth.getUser();
+
+      if (user) {
+        const historyService = createAnalysisHistoryService();
+        await historyService.create({
+          originalPrompt: validatedFields.data.originalPrompt,
+          enhancedPrompt: result.enhancedPrompt,
+          explanation: result.explanation,
+        });
+        console.log('Analysis saved to history');
+      }
+    } catch (historyError) {
+      // Don't fail the main operation if history saving fails
+      console.error('Failed to save to history:', historyError);
+    }
+
     return { success: true, data: result };
   } catch (e) {
     console.error(e);

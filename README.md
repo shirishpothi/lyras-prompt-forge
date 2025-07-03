@@ -7,6 +7,7 @@
 [![React](https://img.shields.io/badge/React-18.3.1-blue?style=flat-square&logo=react)](https://reactjs.org/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3.4.1-38B2AC?style=flat-square&logo=tailwind-css)](https://tailwindcss.com/)
 [![Firebase](https://img.shields.io/badge/Firebase-11.9.1-orange?style=flat-square&logo=firebase)](https://firebase.google.com/)
+[![Supabase](https://img.shields.io/badge/Supabase-Authentication-3ECF8E?style=flat-square&logo=supabase)](https://supabase.com/)
 [![Google AI](https://img.shields.io/badge/Google_AI-Genkit-4285F4?style=flat-square&logo=google)](https://firebase.google.com/docs/genkit)
 [![License](https://img.shields.io/badge/License-MIT-green?style=flat-square)](LICENSE)
 
@@ -16,13 +17,33 @@ Lyra's Prompt Forge is an intelligent prompt enhancement tool that transforms yo
 
 ## Features
 
+### Core Functionality
 - **Intelligent Prompt Enhancement**: Automatically improves prompt clarity, specificity, and effectiveness
 - **Real-time Processing**: Fast AI-powered prompt optimization using Google's Gemini 2.0 Flash model*
 - **Detailed Explanations**: Understand exactly how and why your prompt was improved
 - **Beautiful UI**: Modern, responsive interface built with Radix UI and Tailwind CSS
 - **Copy-to-Clipboard**: Easy copying of enhanced prompts for immediate use
 - **Witty Loading Messages**: Entertaining feedback while your prompt is being processed
-- **Demo Mode**: GitHub Pages demo with simulated AI responses for easy testing
+
+### Authentication & User Management
+- **Google OAuth Integration**: Secure sign-in with Google accounts via Supabase
+- **User Sessions**: Persistent authentication with automatic token refresh
+- **Protected Routes**: Secure access to user-specific features
+- **User Dashboard**: Personalized overview of your prompt enhancement activity
+
+### Analysis History
+- **Automatic Saving**: All prompt enhancements automatically saved to your personal history
+- **Search & Filter**: Find past analyses with powerful search functionality
+- **Organize with Tags**: Add custom tags to categorize your analyses
+- **Edit & Manage**: Update titles, tags, and manage your analysis collection
+- **Usage Statistics**: Track your prompt enhancement activity over time
+- **Export & Share**: Copy enhanced prompts for reuse in other projects
+
+### Security & Privacy
+- **Row Level Security**: Database-level protection ensuring users only access their own data
+- **Secure Authentication**: JWT-based authentication with proper session management
+- **Input Validation**: Comprehensive validation and sanitization of all user inputs
+- **Rate Limiting**: Protection against abuse with configurable rate limits
 
 *Full AI functionality available in server-deployed versions
 
@@ -39,6 +60,7 @@ Lyra's Prompt Forge is an intelligent prompt enhancement tool that transforms yo
 - Node.js 20.x or later
 - npm, yarn, or pnpm
 - Google AI API key (for Genkit integration)
+- Supabase account (for authentication and database)
 
 ### Installation
 
@@ -59,15 +81,26 @@ Lyra's Prompt Forge is an intelligent prompt enhancement tool that transforms yo
 
 3. **Set up environment variables**
    ```bash
-   cp .env.example .env.local
+   cp .env.local.example .env.local
    ```
 
-   Add your Google AI API key to `.env.local`:
+   Configure your environment variables in `.env.local`:
    ```env
+   # Google AI API Key
    GOOGLE_GENAI_API_KEY=your_google_ai_api_key_here
+
+   # Supabase Configuration
+   NEXT_PUBLIC_SUPABASE_URL=your_supabase_project_url
+   NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
+   SUPABASE_SERVICE_ROLE_KEY=your_supabase_service_role_key
    ```
 
-4. **Run the development server**
+4. **Set up Supabase**
+   - Follow the [Supabase Setup Guide](./SUPABASE_SETUP.md) to create your project
+   - Run the SQL commands from `supabase-setup.sql` in your Supabase SQL editor
+   - Configure Google OAuth in your Supabase dashboard
+
+5. **Run the development server**
    ```bash
    npm run dev
    # or
@@ -76,7 +109,7 @@ Lyra's Prompt Forge is an intelligent prompt enhancement tool that transforms yo
    pnpm dev
    ```
 
-5. **Open your browser**
+6. **Open your browser**
    Navigate to [http://localhost:9002](http://localhost:9002) to see the application.
 
 ## Usage

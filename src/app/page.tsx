@@ -12,6 +12,8 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { CopyButton } from '@/components/copy-button';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
+import { Header } from '@/components/layout/header';
+import { useAuth } from '@/hooks/use-auth';
 
 const wittyLoadingMessages = [
     "Feeding caffeine to the AI… please hold.",
@@ -81,6 +83,7 @@ export default function Home() {
   const [result, setResult] = useState<EnhanceResult | null>(null);
   const [loadingMessage, setLoadingMessage] = useState(wittyLoadingMessages[0]);
   const { toast } = useToast();
+  const { user } = useAuth();
   const formRef = useRef<HTMLFormElement>(null);
 
   const handleSubmit = (formData: FormData) => {
@@ -92,6 +95,11 @@ export default function Home() {
           variant: 'destructive',
           title: 'Error',
           description: res.error,
+        });
+      } else if (res.success && user) {
+        toast({
+          title: 'Analysis Complete!',
+          description: 'Your enhanced prompt has been saved to your history.',
         });
       }
     });
@@ -112,7 +120,9 @@ export default function Home() {
   };
 
   return (
-    <main className="container mx-auto flex min-h-screen flex-col items-center p-4 sm:p-8">
+    <>
+      <Header />
+      <main className="container mx-auto flex min-h-screen flex-col items-center p-4 sm:p-8">
       <div className="flex w-full flex-grow flex-col items-center justify-center">
         <div className="w-full max-w-2xl space-y-8">
           <header className="text-center relative z-50">
@@ -251,6 +261,7 @@ export default function Home() {
           © 2025 Lyra&apos;s Prompt Forge. All Rights Reserved.
         </p>
       </footer>
-    </main>
+      </main>
+    </>
   );
 }
