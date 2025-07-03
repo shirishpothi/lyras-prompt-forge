@@ -1,5 +1,7 @@
 # Lyra's Prompt Forge
 
+[![CI/CD Pipeline](https://github.com/shirishpothi/Lyra-s-Prompt-Forge/actions/workflows/ci.yml/badge.svg)](https://github.com/shirishpothi/Lyra-s-Prompt-Forge/actions/workflows/ci.yml)
+[![Deploy to GitHub Pages](https://github.com/shirishpothi/Lyra-s-Prompt-Forge/actions/workflows/deploy.yml/badge.svg)](https://github.com/shirishpothi/Lyra-s-Prompt-Forge/actions/workflows/deploy.yml)
 [![Next.js](https://img.shields.io/badge/Next.js-15.3.3-black?style=flat-square&logo=next.js)](https://nextjs.org/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.x-blue?style=flat-square&logo=typescript)](https://www.typescriptlang.org/)
 [![React](https://img.shields.io/badge/React-18.3.1-blue?style=flat-square&logo=react)](https://reactjs.org/)
@@ -15,15 +17,20 @@ Lyra's Prompt Forge is an intelligent prompt enhancement tool that transforms yo
 ## Features
 
 - **Intelligent Prompt Enhancement**: Automatically improves prompt clarity, specificity, and effectiveness
-- **Real-time Processing**: Fast AI-powered prompt optimization using Google's Gemini 2.0 Flash model
+- **Real-time Processing**: Fast AI-powered prompt optimization using Google's Gemini 2.0 Flash model*
 - **Detailed Explanations**: Understand exactly how and why your prompt was improved
 - **Beautiful UI**: Modern, responsive interface built with Radix UI and Tailwind CSS
 - **Copy-to-Clipboard**: Easy copying of enhanced prompts for immediate use
 - **Witty Loading Messages**: Entertaining feedback while your prompt is being processed
+- **Demo Mode**: GitHub Pages demo with simulated AI responses for easy testing
+
+*Full AI functionality available in server-deployed versions
 
 ## Demo
 
-Visit the live application: [Lyra's Prompt Forge](https://your-app-url.com) *(Update with actual deployment URL)*
+🚀 **Live Demo**: [Lyra's Prompt Forge](https://shirishpothi.github.io/Lyra-s-Prompt-Forge/)
+
+> **Note**: The GitHub Pages demo uses simulated AI responses for demonstration purposes. For full AI-powered functionality, deploy to a platform that supports server-side rendering (see [Full Deployment](#full-deployment) section below).
 
 ## Quick Start
 
@@ -151,6 +158,54 @@ GOOGLE_GENAI_API_KEY=your_google_ai_api_key_here
 # Optional: Firebase configuration
 FIREBASE_PROJECT_ID=your_project_id
 FIREBASE_API_KEY=your_firebase_api_key
+```
+
+## Deployment
+
+### GitHub Pages (Demo)
+
+The project is automatically deployed to GitHub Pages on every push to the main branch. The demo version uses simulated AI responses.
+
+**Live Demo**: [https://shirishpothi.github.io/Lyra-s-Prompt-Forge/](https://shirishpothi.github.io/Lyra-s-Prompt-Forge/)
+
+### Full Deployment
+
+For full AI-powered functionality, deploy to platforms that support server-side rendering:
+
+#### Vercel (Recommended)
+```bash
+# Install Vercel CLI
+npm i -g vercel
+
+# Deploy
+vercel
+
+# Set environment variables in Vercel dashboard
+# GOOGLE_GENAI_API_KEY=your_api_key
+```
+
+#### Firebase App Hosting
+```bash
+# Install Firebase CLI
+npm install -g firebase-tools
+
+# Login and initialize
+firebase login
+firebase init hosting
+
+# Deploy
+firebase deploy
+```
+
+#### Netlify
+```bash
+# Install Netlify CLI
+npm install -g netlify-cli
+
+# Deploy
+netlify deploy --prod
+
+# Set environment variables in Netlify dashboard
 ```
 
 ## Contributing

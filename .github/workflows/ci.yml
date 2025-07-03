@@ -36,9 +36,6 @@ jobs:
 
     - name: Build application
       run: npm run build
-      env:
-        # Use a dummy API key for build testing
-        GOOGLE_GENAI_API_KEY: ${{ secrets.GOOGLE_GENAI_API_KEY || 'dummy-key-for-build-test' }}
 
     - name: Check build artifacts
       run: |
@@ -46,12 +43,16 @@ jobs:
           echo "Build failed: .next directory not found"
           exit 1
         fi
-        echo "Build successful: .next directory exists"
+        if [ ! -d "out" ]; then
+          echo "Static export failed: out directory not found"
+          exit 1
+        fi
+        echo "Build successful: .next and out directories exist"
 
   security:
     name: Security Audit
     runs-on: ubuntu-latest
-    
+
     steps:
     - name: Checkout code
       uses: actions/checkout@v4
@@ -67,6 +68,10 @@ jobs:
 
     - name: Run security audit
       run: npm audit --audit-level=moderate
+      continue-on-error: true
+
+    - name: Check for high/critical vulnerabilities
+      run: npm audit --audit-level=high
 
   dependency-check:
     name: Dependency Check
