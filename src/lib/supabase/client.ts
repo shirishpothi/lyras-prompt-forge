@@ -14,5 +14,18 @@ export function createClient() {
     )
   }
 
-  return createBrowserClient(supabaseUrl, supabaseAnonKey)
+  return createBrowserClient(supabaseUrl, supabaseAnonKey, {
+    auth: {
+      // Ensure PKCE is enabled and properly configured for static exports
+      flowType: 'pkce',
+      // Use localStorage for storing auth state in static exports
+      storage: typeof window !== 'undefined' ? window.localStorage : undefined,
+      // Ensure proper detection of auth state changes
+      detectSessionInUrl: true,
+      // Auto refresh tokens
+      autoRefreshToken: true,
+      // Persist session across page reloads
+      persistSession: true,
+    },
+  })
 }

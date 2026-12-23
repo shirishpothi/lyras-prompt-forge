@@ -1,5 +1,5 @@
 // src/ai/flows/enhance-prompt.ts
-'use server';
+// 'use server'; - Disabled for static export compatibility
 /**
  * @fileOverview A prompt enhancement AI agent.
  *

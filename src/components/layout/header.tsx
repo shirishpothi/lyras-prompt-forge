@@ -16,7 +16,7 @@ export function Header() {
           <Link href="/" className="flex items-center gap-2 font-headline font-bold text-lg">
             <Wand2 className="h-6 w-6 text-primary" />
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-accent via-primary to-accent">
-              Lyra's Prompt Forge
+              Lyra&apos;s Prompt Forge
             </span>
           </Link>
           
